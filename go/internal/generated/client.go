@@ -1,7 +1,7 @@
 /*
 Arct Cloud API
 
-Manage Arct Cloud servers over HTTPS with an API token. Errors return an `error` object with `code`, `message` and `details`.
+Manage Arct Cloud servers over HTTPS with an API token. API access needs a valid payment on the account. Errors return an `error` object with `code`, `message` and `details`.
 
 API version: 1.0.0
 */
@@ -54,6 +54,8 @@ type APIClient struct {
 
 	CatalogAPI *CatalogAPIService
 
+	FirewallsAPI *FirewallsAPIService
+
 	InvoicesAPI *InvoicesAPIService
 
 	SSHKeysAPI *SSHKeysAPIService
@@ -80,6 +82,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.AccountAPI = (*AccountAPIService)(&c.common)
 	c.AccountCreditAPI = (*AccountCreditAPIService)(&c.common)
 	c.CatalogAPI = (*CatalogAPIService)(&c.common)
+	c.FirewallsAPI = (*FirewallsAPIService)(&c.common)
 	c.InvoicesAPI = (*InvoicesAPIService)(&c.common)
 	c.SSHKeysAPI = (*SSHKeysAPIService)(&c.common)
 	c.ServersAPI = (*ServersAPIService)(&c.common)

@@ -15,3 +15,5 @@ class Image(BaseModel):
     display_name: StrictStr
     location: StrictStr
     allowed_plans: list[StrictStr]
+    apps: list[StrictStr]
+    user_data: StrictBool

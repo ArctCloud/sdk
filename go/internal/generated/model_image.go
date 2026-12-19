@@ -1,7 +1,7 @@
 /*
 Arct Cloud API
 
-Manage Arct Cloud servers over HTTPS with an API token. Errors return an `error` object with `code`, `message` and `details`.
+Manage Arct Cloud servers over HTTPS with an API token. API access needs a valid payment on the account. Errors return an `error` object with `code`, `message` and `details`.
 
 API version: 1.0.0
 */
@@ -27,7 +27,11 @@ type Image struct {
 	DisplayName string `json:"display_name"`
 	Location    string `json:"location"`
 	// Plan slugs allowed; empty means every plan.
-	AllowedPlans         []string `json:"allowed_plans"`
+	AllowedPlans []string `json:"allowed_plans"`
+	// App slugs this image can install with `app`.
+	Apps []string `json:"apps"`
+	// True if this image takes `user_data`.
+	UserData             bool `json:"user_data"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +41,7 @@ type _Image Image
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewImage(id string, name string, version string, displayName string, location string, allowedPlans []string) *Image {
+func NewImage(id string, name string, version string, displayName string, location string, allowedPlans []string, apps []string, userData bool) *Image {
 	this := Image{}
 	this.Id = id
 	this.Name = name
@@ -45,6 +49,8 @@ func NewImage(id string, name string, version string, displayName string, locati
 	this.DisplayName = displayName
 	this.Location = location
 	this.AllowedPlans = allowedPlans
+	this.Apps = apps
+	this.UserData = userData
 	return &this
 }
 
@@ -200,6 +206,54 @@ func (o *Image) SetAllowedPlans(v []string) {
 	o.AllowedPlans = v
 }
 
+// GetApps returns the Apps field value
+func (o *Image) GetApps() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Apps
+}
+
+// GetAppsOk returns a tuple with the Apps field value
+// and a boolean to check if the value has been set.
+func (o *Image) GetAppsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Apps, true
+}
+
+// SetApps sets field value
+func (o *Image) SetApps(v []string) {
+	o.Apps = v
+}
+
+// GetUserData returns the UserData field value
+func (o *Image) GetUserData() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.UserData
+}
+
+// GetUserDataOk returns a tuple with the UserData field value
+// and a boolean to check if the value has been set.
+func (o *Image) GetUserDataOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.UserData, true
+}
+
+// SetUserData sets field value
+func (o *Image) SetUserData(v bool) {
+	o.UserData = v
+}
+
 func (o Image) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -216,6 +270,8 @@ func (o Image) ToMap() (map[string]interface{}, error) {
 	toSerialize["display_name"] = o.DisplayName
 	toSerialize["location"] = o.Location
 	toSerialize["allowed_plans"] = o.AllowedPlans
+	toSerialize["apps"] = o.Apps
+	toSerialize["user_data"] = o.UserData
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -235,6 +291,8 @@ func (o *Image) UnmarshalJSON(data []byte) (err error) {
 		"display_name",
 		"location",
 		"allowed_plans",
+		"apps",
+		"user_data",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -270,6 +328,8 @@ func (o *Image) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "display_name")
 		delete(additionalProperties, "location")
 		delete(additionalProperties, "allowed_plans")
+		delete(additionalProperties, "apps")
+		delete(additionalProperties, "user_data")
 		o.AdditionalProperties = additionalProperties
 	}
 

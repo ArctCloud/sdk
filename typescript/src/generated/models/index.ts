@@ -19,6 +19,22 @@ export interface Account {
     token: TokenInfo;
 }
 
+export interface AppField {
+    [key: string]: unknown;
+
+    label: string;
+
+    value: string;
+
+    secret: boolean;
+
+    multiline: boolean;
+
+    qr: boolean;
+
+    filename: string | null;
+}
+
 export interface CreateServerRequest {
 
     hostname: string;
@@ -39,7 +55,13 @@ export interface CreateServerRequest {
 
     enable_backups?: boolean;
 
+    enable_ipv6?: boolean;
+
     payment_method?: CreateServerRequestPaymentMethodEnum;
+
+    app?: string;
+
+    user_data?: string;
 }
 
 export const CreateServerRequestBillingPeriodEnum = {
@@ -132,6 +154,139 @@ export interface ErrorResponse {
 
 export type ExpectedAmount = number | string;
 
+export interface Firewall {
+    [key: string]: unknown;
+
+    id: string;
+
+    name: string;
+
+    status: FirewallStatusEnum;
+
+    partial: boolean;
+
+    inbound_rules: Array<FirewallRule>;
+
+    outbound_rules: Array<FirewallRule>;
+
+    server_ids: Array<string>;
+
+    labels: Array<string>;
+
+    server_count: number;
+
+    servers: Array<FirewallTarget> | null;
+
+    created_at: string;
+
+    updated_at: string;
+}
+
+export const FirewallStatusEnum = {
+    Waiting: 'waiting',
+    Succeeded: 'succeeded',
+    Failed: 'failed',
+    Unsupported: 'unsupported',
+} as const;
+export type FirewallStatusEnum = typeof FirewallStatusEnum[keyof typeof FirewallStatusEnum];
+
+export interface FirewallCreate {
+
+    name: string;
+
+    inbound_rules?: Array<FirewallRuleRequest>;
+
+    outbound_rules?: Array<FirewallRuleRequest>;
+
+    server_ids?: Array<string>;
+
+    labels?: Array<string>;
+}
+
+export interface FirewallRule {
+    [key: string]: unknown;
+
+    action: FirewallRuleActionEnum;
+
+    protocol: string;
+
+    ports: string;
+
+    addresses: Array<string>;
+
+    server_ids: Array<string>;
+
+    labels: Array<string>;
+}
+
+export const FirewallRuleActionEnum = {
+    Allow: 'allow',
+    Deny: 'deny',
+} as const;
+export type FirewallRuleActionEnum = typeof FirewallRuleActionEnum[keyof typeof FirewallRuleActionEnum];
+
+export interface FirewallRuleRequest {
+
+    action?: FirewallRuleRequestActionEnum;
+
+    protocol: string;
+
+    ports?: string;
+
+    addresses?: Array<string>;
+
+    server_ids?: Array<string>;
+
+    labels?: Array<string>;
+}
+
+export const FirewallRuleRequestActionEnum = {
+    Allow: 'allow',
+    Deny: 'deny',
+} as const;
+export type FirewallRuleRequestActionEnum = typeof FirewallRuleRequestActionEnum[keyof typeof FirewallRuleRequestActionEnum];
+
+export interface FirewallTarget {
+    [key: string]: unknown;
+
+    id: string;
+
+    hostname: string;
+
+    ipv4: string | null;
+
+    ipv6_subnet: string | null;
+
+    location: string;
+
+    labels: Array<string>;
+
+    via: Array<string>;
+
+    status: FirewallTargetStatusEnum;
+}
+
+export const FirewallTargetStatusEnum = {
+    Waiting: 'waiting',
+    Succeeded: 'succeeded',
+    Failed: 'failed',
+    Unsupported: 'unsupported',
+} as const;
+export type FirewallTargetStatusEnum = typeof FirewallTargetStatusEnum[keyof typeof FirewallTargetStatusEnum];
+
+export interface FirewallUpdate {
+
+    name: string;
+
+    inbound_rules: Array<FirewallRuleRequest>;
+
+    outbound_rules: Array<FirewallRuleRequest>;
+
+    server_ids: Array<string>;
+
+    labels: Array<string>;
+}
+
 export interface Image {
     [key: string]: unknown;
 
@@ -146,6 +301,10 @@ export interface Image {
     location: string;
 
     allowed_plans: Array<string>;
+
+    apps: Array<string>;
+
+    user_data: boolean;
 }
 
 export interface Invoice {
@@ -265,6 +424,13 @@ export interface PageDatacenter {
     pagination: Pagination;
 }
 
+export interface PageFirewall {
+
+    data: Array<Firewall>;
+
+    pagination: Pagination;
+}
+
 export interface PageImage {
 
     data: Array<Image>;
@@ -296,6 +462,13 @@ export interface PagePlan {
 export interface PageServer {
 
     data: Array<Server>;
+
+    pagination: Pagination;
+}
+
+export interface PageServerFirewall {
+
+    data: Array<ServerFirewall>;
 
     pagination: Pagination;
 }
@@ -334,6 +507,10 @@ export interface PendingResize {
 
     id: string;
 
+    kind?: string;
+
+    to_period?: string | null;
+
     to_plan: string;
 
     amount: number;
@@ -371,6 +548,12 @@ export interface Plan {
     in_stock: boolean;
 
     backups_available: boolean;
+
+    ipv6_available?: boolean;
+
+    apps_available?: boolean;
+
+    user_data_available?: boolean;
 }
 
 export interface ReinstallResponse {
@@ -451,6 +634,8 @@ export interface ResizePlan {
     price_period: number;
 
     price_period_list: number;
+
+    addon_period?: number | null;
 
     promo_applies: boolean;
 
@@ -545,7 +730,15 @@ export interface Server {
 
     ipv6: string | null;
 
+    ipv6_subnet?: string | null;
+
+    ipv6_available?: boolean | null;
+
+    firewall_supported?: boolean;
+
     os: string;
+
+    app?: ServerApp | null;
 
     login_user: string | null;
 
@@ -564,6 +757,96 @@ export interface Server {
     created_at: string;
 }
 
+export interface ServerApp {
+    [key: string]: unknown;
+
+    slug: string;
+
+    name: string;
+
+    status: string | null;
+
+    credentials?: ServerAppCredentialsEnum | null;
+
+    credentials_expires_at?: string | null;
+
+    credentials_viewed_at?: string | null;
+}
+
+export const ServerAppCredentialsEnum = {
+    Pending: 'pending',
+    Available: 'available',
+    Viewed: 'viewed',
+    Expired: 'expired',
+} as const;
+export type ServerAppCredentialsEnum = typeof ServerAppCredentialsEnum[keyof typeof ServerAppCredentialsEnum];
+
+export interface ServerAppDetails {
+    [key: string]: unknown;
+
+    slug: string;
+
+    name: string;
+
+    status: string | null;
+
+    credentials?: ServerAppDetailsCredentialsEnum | null;
+
+    credentials_expires_at?: string | null;
+
+    credentials_viewed_at?: string | null;
+
+    fields: Array<AppField>;
+
+    notes: Array<string>;
+
+    ports: Array<string>;
+
+    firewall_note: boolean;
+
+    secret_labels: Array<string>;
+}
+
+export const ServerAppDetailsCredentialsEnum = {
+    Pending: 'pending',
+    Available: 'available',
+    Viewed: 'viewed',
+    Expired: 'expired',
+} as const;
+export type ServerAppDetailsCredentialsEnum = typeof ServerAppDetailsCredentialsEnum[keyof typeof ServerAppDetailsCredentialsEnum];
+
+export interface ServerAppReveal {
+    [key: string]: unknown;
+
+    fields: Array<AppField>;
+
+    notes: Array<string>;
+}
+
+export interface ServerFirewall {
+    [key: string]: unknown;
+
+    id: string;
+
+    name: string;
+
+    status: ServerFirewallStatusEnum;
+
+    inbound_rule_count: number;
+
+    outbound_rule_count: number;
+
+    via: Array<string>;
+}
+
+export const ServerFirewallStatusEnum = {
+    Waiting: 'waiting',
+    Succeeded: 'succeeded',
+    Failed: 'failed',
+    Unsupported: 'unsupported',
+} as const;
+export type ServerFirewallStatusEnum = typeof ServerFirewallStatusEnum[keyof typeof ServerFirewallStatusEnum];
+
 export interface ServerReinstall {
 
     image_id: string;
@@ -571,6 +854,10 @@ export interface ServerReinstall {
     ssh_key_ids?: Array<string>;
 
     hostname?: string;
+
+    app?: string;
+
+    user_data?: string;
 }
 
 export interface ServerUpdate {

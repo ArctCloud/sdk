@@ -1,7 +1,7 @@
 /*
 Arct Cloud API
 
-Manage Arct Cloud servers over HTTPS with an API token. Errors return an `error` object with `code`, `message` and `details`.
+Manage Arct Cloud servers over HTTPS with an API token. API access needs a valid payment on the account. Errors return an `error` object with `code`, `message` and `details`.
 
 API version: 1.0.0
 */
@@ -32,9 +32,15 @@ type Plan struct {
 	BandwidthTb      int32         `json:"bandwidth_tb"`
 	NetworkSpeedGbps NullableInt32 `json:"network_speed_gbps"`
 	// Monthly price at this location, in USD.
-	PriceMonthly         float32 `json:"price_monthly"`
-	InStock              bool    `json:"in_stock"`
-	BackupsAvailable     bool    `json:"backups_available"`
+	PriceMonthly     float32 `json:"price_monthly"`
+	InStock          bool    `json:"in_stock"`
+	BackupsAvailable bool    `json:"backups_available"`
+	// True if `enable_ipv6` can add a free IPv6 /64 to a new server on this plan.
+	Ipv6Available *bool `json:"ipv6_available,omitempty"`
+	// True if `app` works on a new server on this plan.
+	AppsAvailable *bool `json:"apps_available,omitempty"`
+	// True if `user_data` works on a new server on this plan.
+	UserDataAvailable    *bool `json:"user_data_available,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -59,6 +65,12 @@ func NewPlan(slug string, name string, location string, datacenters []string, ti
 	this.PriceMonthly = priceMonthly
 	this.InStock = inStock
 	this.BackupsAvailable = backupsAvailable
+	var ipv6Available bool = false
+	this.Ipv6Available = &ipv6Available
+	var appsAvailable bool = false
+	this.AppsAvailable = &appsAvailable
+	var userDataAvailable bool = false
+	this.UserDataAvailable = &userDataAvailable
 	return &this
 }
 
@@ -67,6 +79,12 @@ func NewPlan(slug string, name string, location string, datacenters []string, ti
 // but it doesn't guarantee that properties required by API are set
 func NewPlanWithDefaults() *Plan {
 	this := Plan{}
+	var ipv6Available bool = false
+	this.Ipv6Available = &ipv6Available
+	var appsAvailable bool = false
+	this.AppsAvailable = &appsAvailable
+	var userDataAvailable bool = false
+	this.UserDataAvailable = &userDataAvailable
 	return &this
 }
 
@@ -384,6 +402,102 @@ func (o *Plan) SetBackupsAvailable(v bool) {
 	o.BackupsAvailable = v
 }
 
+// GetIpv6Available returns the Ipv6Available field value if set, zero value otherwise.
+func (o *Plan) GetIpv6Available() bool {
+	if o == nil || IsNil(o.Ipv6Available) {
+		var ret bool
+		return ret
+	}
+	return *o.Ipv6Available
+}
+
+// GetIpv6AvailableOk returns a tuple with the Ipv6Available field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Plan) GetIpv6AvailableOk() (*bool, bool) {
+	if o == nil || IsNil(o.Ipv6Available) {
+		return nil, false
+	}
+	return o.Ipv6Available, true
+}
+
+// HasIpv6Available returns a boolean if a field has been set.
+func (o *Plan) HasIpv6Available() bool {
+	if o != nil && !IsNil(o.Ipv6Available) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpv6Available gets a reference to the given bool and assigns it to the Ipv6Available field.
+func (o *Plan) SetIpv6Available(v bool) {
+	o.Ipv6Available = &v
+}
+
+// GetAppsAvailable returns the AppsAvailable field value if set, zero value otherwise.
+func (o *Plan) GetAppsAvailable() bool {
+	if o == nil || IsNil(o.AppsAvailable) {
+		var ret bool
+		return ret
+	}
+	return *o.AppsAvailable
+}
+
+// GetAppsAvailableOk returns a tuple with the AppsAvailable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Plan) GetAppsAvailableOk() (*bool, bool) {
+	if o == nil || IsNil(o.AppsAvailable) {
+		return nil, false
+	}
+	return o.AppsAvailable, true
+}
+
+// HasAppsAvailable returns a boolean if a field has been set.
+func (o *Plan) HasAppsAvailable() bool {
+	if o != nil && !IsNil(o.AppsAvailable) {
+		return true
+	}
+
+	return false
+}
+
+// SetAppsAvailable gets a reference to the given bool and assigns it to the AppsAvailable field.
+func (o *Plan) SetAppsAvailable(v bool) {
+	o.AppsAvailable = &v
+}
+
+// GetUserDataAvailable returns the UserDataAvailable field value if set, zero value otherwise.
+func (o *Plan) GetUserDataAvailable() bool {
+	if o == nil || IsNil(o.UserDataAvailable) {
+		var ret bool
+		return ret
+	}
+	return *o.UserDataAvailable
+}
+
+// GetUserDataAvailableOk returns a tuple with the UserDataAvailable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Plan) GetUserDataAvailableOk() (*bool, bool) {
+	if o == nil || IsNil(o.UserDataAvailable) {
+		return nil, false
+	}
+	return o.UserDataAvailable, true
+}
+
+// HasUserDataAvailable returns a boolean if a field has been set.
+func (o *Plan) HasUserDataAvailable() bool {
+	if o != nil && !IsNil(o.UserDataAvailable) {
+		return true
+	}
+
+	return false
+}
+
+// SetUserDataAvailable gets a reference to the given bool and assigns it to the UserDataAvailable field.
+func (o *Plan) SetUserDataAvailable(v bool) {
+	o.UserDataAvailable = &v
+}
+
 func (o Plan) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -407,6 +521,15 @@ func (o Plan) ToMap() (map[string]interface{}, error) {
 	toSerialize["price_monthly"] = o.PriceMonthly
 	toSerialize["in_stock"] = o.InStock
 	toSerialize["backups_available"] = o.BackupsAvailable
+	if !IsNil(o.Ipv6Available) {
+		toSerialize["ipv6_available"] = o.Ipv6Available
+	}
+	if !IsNil(o.AppsAvailable) {
+		toSerialize["apps_available"] = o.AppsAvailable
+	}
+	if !IsNil(o.UserDataAvailable) {
+		toSerialize["user_data_available"] = o.UserDataAvailable
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -475,6 +598,9 @@ func (o *Plan) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "price_monthly")
 		delete(additionalProperties, "in_stock")
 		delete(additionalProperties, "backups_available")
+		delete(additionalProperties, "ipv6_available")
+		delete(additionalProperties, "apps_available")
+		delete(additionalProperties, "user_data_available")
 		o.AdditionalProperties = additionalProperties
 	}
 

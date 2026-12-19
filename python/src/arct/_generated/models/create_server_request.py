@@ -18,13 +18,16 @@ class CreateServerRequest(BaseModel):
     ssh_key_ids: Annotated[list[UUID], Field(max_length=20)] = None
     coupon_code: Annotated[StrictStr, Field(max_length=64, min_length=1)] | None = None
     enable_backups: StrictBool = None
+    enable_ipv6: StrictBool = None
     payment_method: Literal['card', 'credit'] = None
+    app: Annotated[StrictStr, Field(pattern='^[a-z][a-z0-9-]{1,31}$')] = None
+    user_data: Annotated[StrictStr, Field(max_length=65536, min_length=1)] = None
 
     @model_validator(mode='before')
     @classmethod
     def reject_null(cls, value):
         if isinstance(value, dict):
-            for key in ['datacenter', 'location', 'billing_period', 'ssh_key_ids', 'enable_backups', 'payment_method']:
+            for key in ['datacenter', 'location', 'billing_period', 'ssh_key_ids', 'enable_backups', 'enable_ipv6', 'payment_method', 'app', 'user_data']:
                 if key in value and value[key] is None:
                     raise ValueError(f'{key} cannot be null')
         return value

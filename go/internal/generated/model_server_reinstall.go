@@ -1,7 +1,7 @@
 /*
 Arct Cloud API
 
-Manage Arct Cloud servers over HTTPS with an API token. Errors return an `error` object with `code`, `message` and `details`.
+Manage Arct Cloud servers over HTTPS with an API token. API access needs a valid payment on the account. Errors return an `error` object with `code`, `message` and `details`.
 
 API version: 1.0.0
 */
@@ -27,6 +27,10 @@ type ServerReinstall struct {
 	SshKeyIds []string `json:"ssh_key_ids,omitempty"`
 	// Hostname for the reinstalled OS.
 	Hostname *string `json:"hostname,omitempty" validate:"regexp=^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$"`
+	// App to install, such as `wireguard`. Login details: `POST /servers/{server_id}/app/reveal` (once, within 24 hours of the server being ready). Must be in the image's `apps`. New login details replace the old ones.
+	App *string `json:"app,omitempty" validate:"regexp=^[a-z][a-z0-9-]{1\\,31}$"`
+	// Startup script, up to 32 KB, starting with `#!` or `#cloud-config`. Runs once as root on first boot. Login user, SSH keys and hostname come from this request. Needs an image whose `user_data` is true. Not kept from an earlier install.
+	UserData *string `json:"user_data,omitempty"`
 }
 
 type _ServerReinstall ServerReinstall
@@ -137,6 +141,70 @@ func (o *ServerReinstall) SetHostname(v string) {
 	o.Hostname = &v
 }
 
+// GetApp returns the App field value if set, zero value otherwise.
+func (o *ServerReinstall) GetApp() string {
+	if o == nil || IsNil(o.App) {
+		var ret string
+		return ret
+	}
+	return *o.App
+}
+
+// GetAppOk returns a tuple with the App field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerReinstall) GetAppOk() (*string, bool) {
+	if o == nil || IsNil(o.App) {
+		return nil, false
+	}
+	return o.App, true
+}
+
+// HasApp returns a boolean if a field has been set.
+func (o *ServerReinstall) HasApp() bool {
+	if o != nil && !IsNil(o.App) {
+		return true
+	}
+
+	return false
+}
+
+// SetApp gets a reference to the given string and assigns it to the App field.
+func (o *ServerReinstall) SetApp(v string) {
+	o.App = &v
+}
+
+// GetUserData returns the UserData field value if set, zero value otherwise.
+func (o *ServerReinstall) GetUserData() string {
+	if o == nil || IsNil(o.UserData) {
+		var ret string
+		return ret
+	}
+	return *o.UserData
+}
+
+// GetUserDataOk returns a tuple with the UserData field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServerReinstall) GetUserDataOk() (*string, bool) {
+	if o == nil || IsNil(o.UserData) {
+		return nil, false
+	}
+	return o.UserData, true
+}
+
+// HasUserData returns a boolean if a field has been set.
+func (o *ServerReinstall) HasUserData() bool {
+	if o != nil && !IsNil(o.UserData) {
+		return true
+	}
+
+	return false
+}
+
+// SetUserData gets a reference to the given string and assigns it to the UserData field.
+func (o *ServerReinstall) SetUserData(v string) {
+	o.UserData = &v
+}
+
 func (o ServerReinstall) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -153,6 +221,12 @@ func (o ServerReinstall) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Hostname) {
 		toSerialize["hostname"] = o.Hostname
+	}
+	if !IsNil(o.App) {
+		toSerialize["app"] = o.App
+	}
+	if !IsNil(o.UserData) {
+		toSerialize["user_data"] = o.UserData
 	}
 	return toSerialize, nil
 }
