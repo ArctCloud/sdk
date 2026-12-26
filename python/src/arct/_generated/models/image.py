@@ -15,3 +15,15 @@ class Image(BaseModel):
     display_name: StrictStr
     location: StrictStr
     allowed_plans: list[StrictStr]
+    datacenters: list[StrictStr] = None
+    apps: list[StrictStr]
+    user_data: StrictBool
+
+    @model_validator(mode='before')
+    @classmethod
+    def reject_null(cls, value):
+        if isinstance(value, dict):
+            for key in ['datacenters']:
+                if key in value and value[key] is None:
+                    raise ValueError(f'{key} cannot be null')
+        return value

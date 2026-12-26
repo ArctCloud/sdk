@@ -20,5 +20,18 @@ class Plan(BaseModel):
     bandwidth_tb: StrictInt
     network_speed_gbps: StrictInt | None
     price_monthly: Decimal
+    datacenter_prices: dict[str, Any]
     in_stock: StrictBool
     backups_available: StrictBool
+    ipv6_available: StrictBool = None
+    apps_available: StrictBool = None
+    user_data_available: StrictBool = None
+
+    @model_validator(mode='before')
+    @classmethod
+    def reject_null(cls, value):
+        if isinstance(value, dict):
+            for key in ['ipv6_available', 'apps_available', 'user_data_available']:
+                if key in value and value[key] is None:
+                    raise ValueError(f'{key} cannot be null')
+        return value

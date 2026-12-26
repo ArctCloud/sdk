@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Arct Cloud API",
-    "description": "Manage Arct Cloud servers over HTTPS with an API token. Errors return an `error` object with `code`, `message` and `details`.",
+    "description": "Manage Arct Cloud servers over HTTPS with an API token. API access needs a valid payment on the account. Errors return an `error` object with `code`, `message` and `details`.",
     "version": "1.0.0"
   },
   "servers": [
@@ -41,7 +41,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -222,7 +222,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -309,7 +309,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled`, `insufficient_scope`, `email_not_verified`, `orders_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope`, `email_not_verified`, `orders_disabled`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -349,7 +349,7 @@
             }
           },
           "400": {
-            "description": "`bad_request`, `invalid_promo_code`, `credit_unavailable`, `datacenter_unavailable` (the datacenter doesn't offer this plan).",
+            "description": "`bad_request`, `invalid_promo_code`, `credit_unavailable`, `datacenter_unavailable` (the datacenter doesn't offer this plan), `ipv6_unavailable` (`enable_ipv6` where the plan's `ipv6_available` is false), `app_unavailable` (apps aren't on your account, an unknown app, the app isn't offered right now, too little RAM, the datacenter doesn't take apps yet, or the server doesn't take them), `user_data_unavailable` (startup scripts aren't on your account, the image's `user_data` is false, the datacenter doesn't take them yet, or the server doesn't), `app_image_mismatch` (the image doesn't list the app in `apps`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -379,7 +379,7 @@
             }
           },
           "409": {
-            "description": "`hostname_taken`, `out_of_stock`, `promo_changed` (resend), `payment_pending` (don't retry; contact support).",
+            "description": "`hostname_taken`, `out_of_stock`, `promo_changed` (resend), `payment_pending` (don't retry; contact support), `conflict` (the promo code ran out while the order was placed; nothing charged; resend without `coupon_code` or with another code).",
             "content": {
               "application/json": {
                 "schema": {
@@ -450,7 +450,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -554,7 +554,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled` or `insufficient_scope`.",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -693,7 +693,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled` or `insufficient_scope`.",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -703,7 +703,7 @@
             }
           },
           "422": {
-            "description": "`validation_error`; see `details.fields`.",
+            "description": "`validation_error`; see `details.fields` (`body.labels` when the labels would put a server over a firewall limit). Nothing is saved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -822,7 +822,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -931,7 +931,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -981,7 +981,7 @@
           "Catalog"
         ],
         "summary": "List Plans",
-        "description": "Returns plans and monthly prices per location. Filter with `datacenter` or `location`. With `datacenter`, `in_stock` is that datacenter's stock.",
+        "description": "Returns plans and monthly prices per location. Filter with `datacenter` or `location`. With `datacenter`, `in_stock` and `price_monthly` are that datacenter's.",
         "operationId": "plans_list",
         "security": [
           {
@@ -1078,7 +1078,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1235,7 +1235,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1354,7 +1354,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1445,7 +1445,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1564,7 +1564,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1651,7 +1651,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled` or `insufficient_scope`.",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1752,7 +1752,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1844,7 +1844,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled` or `insufficient_scope`.",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1945,7 +1945,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled` or `insufficient_scope`.",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2066,7 +2066,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled` or `insufficient_scope`.",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2187,7 +2187,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled` or `insufficient_scope`.",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2318,7 +2318,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled` or `insufficient_scope`.",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2358,7 +2358,7 @@
             }
           },
           "400": {
-            "description": "`bad_request`; `message` says why.",
+            "description": "`bad_request`; `message` says why, such as a retired image. `app_unavailable` (apps aren't on your account, an unknown app, the app isn't offered right now, too little RAM, the datacenter doesn't take apps yet, or the server doesn't take them), `user_data_unavailable` (startup scripts aren't on your account, the image's `user_data` is false, the datacenter doesn't take them yet, or the server doesn't), `app_image_mismatch` (the image doesn't list the app in `apps`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -2390,6 +2390,228 @@
         },
         "x-arct-resource": "servers",
         "x-arct-action": "reinstall"
+      }
+    },
+    "/servers/{server_id}/app": {
+      "get": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Get a Server's App",
+        "description": "Returns the app installed with `app`: its non-secret fields and the state of its one-time login details (`credentials`). Needs a `read_write` token. Sent with `Cache-Control: no-store`.",
+        "operationId": "servers_app",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Server Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerAppDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`invalid_token`, `token_disabled` or `token_expired`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`; see `details.fields`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limit_exceeded`; see `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`internal_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`not_found`: unknown ID, not yours, or the server has no app.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-arct-resource": "servers",
+        "x-arct-action": "app"
+      }
+    },
+    "/servers/{server_id}/app/reveal": {
+      "post": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Reveal a Server's App Login Details",
+        "description": "Returns every login field of the app, secret ones such as a client config included, once: they are deleted as they are returned, and unrevealed ones are deleted 24 hours after the server is ready. Save them. Sent with `Cache-Control: no-store`; the request log never stores this response.",
+        "operationId": "servers_reveal",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Server Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerAppReveal"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`invalid_token`, `token_disabled` or `token_expired`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`; see `details.fields`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limit_exceeded`; see `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`internal_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`not_found`: unknown ID, not yours, the server has no app, or its app has no login details.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`conflict`: the server isn't ready yet (`credentials` is `pending`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "`gone`: already revealed, or expired. Reinstall the app to get new ones.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-arct-resource": "servers",
+        "x-arct-action": "reveal"
       }
     },
     "/servers/{server_id}/cancel-deletion": {
@@ -2439,7 +2661,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled` or `insufficient_scope`.",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2513,6 +2735,127 @@
         "x-arct-action": "cancel_deletion"
       }
     },
+    "/servers/{server_id}/enable-ipv6": {
+      "post": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Enable IPv6",
+        "description": "Adds a free IPv6 /64 to a running or stopped server, without a restart. Configure the address in the OS (gateway `fe80::1`); see the [IPv6 guide](https://docs.arct.cloud/compute/virtual-machines/ipv6). A server that has IPv6 is returned unchanged.",
+        "operationId": "servers_enable_ipv6",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Server Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Server"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`invalid_token`, `token_disabled` or `token_expired`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`; see `details.fields`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limit_exceeded`; see `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`internal_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`not_found`: unknown ID, or not yours.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`ipv6_unavailable`: IPv6 isn't offered for this server; see `ipv6_available`. `conflict`: the server isn't running or stopped, or is a pre-order, or its /64 would put a server over a firewall limit (`message` names it). `node_maintenance`: the host is under maintenance; see `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "`service_unavailable`: the host didn't respond. Retry; the server keeps the same /64.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-arct-resource": "servers",
+        "x-arct-action": "enable_ipv6"
+      }
+    },
     "/servers/{server_id}/resize-options": {
       "get": {
         "tags": [
@@ -2560,7 +2903,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2681,7 +3024,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled`, `insufficient_scope`, `billing_mismatch` (contact support).",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope`, `email_not_verified`, `billing_mismatch` (contact support).",
             "content": {
               "application/json": {
                 "schema": {
@@ -2850,7 +3193,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled` or `api_access_disabled`.",
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2951,7 +3294,7 @@
             }
           },
           "403": {
-            "description": "`account_disabled`, `api_access_disabled` or `insufficient_scope`.",
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3044,6 +3387,723 @@
         "x-arct-resource": "invoices",
         "x-arct-action": "pay"
       }
+    },
+    "/firewalls": {
+      "get": {
+        "tags": [
+          "Firewalls"
+        ],
+        "summary": "List Firewalls",
+        "description": "Returns your firewalls, newest first. `servers` is null here; get one firewall for it.",
+        "operationId": "firewalls_list",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100000,
+              "minimum": 1,
+              "description": "Page number.",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page number."
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Items per page.",
+              "default": 20,
+              "title": "Per Page"
+            },
+            "description": "Items per page."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_Firewall_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`invalid_token`, `token_disabled` or `token_expired`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`; see `details.fields`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limit_exceeded`; see `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`internal_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`firewalls_unavailable`: cloud firewalls aren't available on your account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-arct-resource": "firewalls",
+        "x-arct-action": "list"
+      },
+      "post": {
+        "tags": [
+          "Firewalls"
+        ],
+        "summary": "Create a Firewall",
+        "description": "Creates a firewall and applies it to `server_ids` and to your servers with one of `labels`. Once a firewall applies to a server, traffic no rule allows is dropped both ways, so add outbound rules too.",
+        "operationId": "firewalls_create",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirewallCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Firewall"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`invalid_token`, `token_disabled` or `token_expired`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`; see `details.fields` (`body` for a name, port, address, label or rule refusal, a taken name, or a limit: 50 firewalls, 500 addresses, servers and labels over a firewall's rules, 10 servers per firewall, and per server 5 firewalls, 50 rules and 1000 addresses, where a server or label adds each server's IPv4 and IPv6). `message` says why. Nothing is saved. A firewall or server already over a limit may still be saved if the save doesn't grow it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limit_exceeded`; see `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`internal_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`firewalls_unavailable`: cloud firewalls aren't available on your account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`not_found`: a `server_ids` entry (top level or in a rule) isn't your server or is a pre-order (no server yet).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "`payload_too_large`: body over 64 KB.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-arct-resource": "firewalls",
+        "x-arct-action": "create"
+      }
+    },
+    "/firewalls/{firewall_id}": {
+      "get": {
+        "tags": [
+          "Firewalls"
+        ],
+        "summary": "Get a Firewall",
+        "description": "Returns one firewall, with the servers it applies to.",
+        "operationId": "firewalls_get",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "firewall_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Firewall Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Firewall"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`invalid_token`, `token_disabled` or `token_expired`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`; see `details.fields`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limit_exceeded`; see `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`internal_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`firewalls_unavailable`: cloud firewalls aren't available on your account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`not_found`: unknown firewall ID, or not yours.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-arct-resource": "firewalls",
+        "x-arct-action": "get"
+      },
+      "put": {
+        "tags": [
+          "Firewalls"
+        ],
+        "summary": "Replace a Firewall",
+        "description": "Replaces the name, rules, `server_ids` and `labels`. Send every field: send `[]` to clear a list. To apply a firewall to a server, add the server to `server_ids`.",
+        "operationId": "firewalls_replace",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "firewall_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Firewall Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirewallUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Firewall"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`invalid_token`, `token_disabled` or `token_expired`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`; see `details.fields` (`body` for a name, port, address, label or rule refusal, a taken name, or a limit: 50 firewalls, 500 addresses, servers and labels over a firewall's rules, 10 servers per firewall, and per server 5 firewalls, 50 rules and 1000 addresses, where a server or label adds each server's IPv4 and IPv6). `message` says why. Nothing is saved. A firewall or server already over a limit may still be saved if the save doesn't grow it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limit_exceeded`; see `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`internal_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`firewalls_unavailable`: cloud firewalls aren't available on your account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`not_found`: unknown firewall ID or not yours, or a `server_ids` entry (top level or in a rule) that isn't your server or is a pre-order (no server yet).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "`payload_too_large`: body over 64 KB.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-arct-resource": "firewalls",
+        "x-arct-action": "replace"
+      },
+      "delete": {
+        "tags": [
+          "Firewalls"
+        ],
+        "summary": "Delete a Firewall",
+        "description": "Deletes a firewall and removes its rules from the servers it applied to.",
+        "operationId": "firewalls_delete",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "firewall_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Firewall Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted."
+          },
+          "401": {
+            "description": "`invalid_token`, `token_disabled` or `token_expired`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`account_disabled`, `api_access_disabled`, `account_not_eligible`, `insufficient_scope` or `email_not_verified`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`; see `details.fields`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limit_exceeded`; see `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`internal_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`firewalls_unavailable`: cloud firewalls aren't available on your account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`not_found`: unknown firewall ID, or not yours.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-arct-resource": "firewalls",
+        "x-arct-action": "delete"
+      }
+    },
+    "/servers/{server_id}/firewalls": {
+      "get": {
+        "tags": [
+          "Firewalls"
+        ],
+        "summary": "List a Server's Firewalls",
+        "description": "Returns the firewalls that apply to a server, directly or by label, by name.",
+        "operationId": "servers_firewalls",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "server_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Server Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100000,
+              "minimum": 1,
+              "description": "Page number.",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page number."
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Items per page.",
+              "default": 20,
+              "title": "Per Page"
+            },
+            "description": "Items per page."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_ServerFirewall_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`invalid_token`, `token_disabled` or `token_expired`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`account_disabled`, `api_access_disabled` or `account_not_eligible`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`; see `details.fields`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limit_exceeded`; see `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "`internal_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`firewalls_unavailable`: cloud firewalls aren't available on your account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`not_found`: unknown server ID, not yours, or a pre-order (no server yet).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-arct-resource": "servers",
+        "x-arct-action": "firewalls"
+      }
     }
   },
   "components": {
@@ -3106,6 +4166,55 @@
           "token"
         ],
         "title": "Account"
+      },
+      "AppField": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Such as `Endpoint` or `Client config`."
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "secret": {
+            "type": "boolean",
+            "title": "Secret",
+            "description": "True for a value that grants access, such as a client config."
+          },
+          "multiline": {
+            "type": "boolean",
+            "title": "Multiline"
+          },
+          "qr": {
+            "type": "boolean",
+            "title": "Qr",
+            "description": "True if a phone app can import the value from a QR code."
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filename",
+            "description": "File name to save the value as, or null."
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "value",
+          "secret",
+          "multiline",
+          "qr",
+          "filename"
+        ],
+        "title": "AppField"
       },
       "CreateServerRequest": {
         "properties": {
@@ -3183,6 +4292,12 @@
             "description": "True adds automatic backups for 20% of the plan price, where `backups_available` is true.",
             "default": false
           },
+          "enable_ipv6": {
+            "type": "boolean",
+            "title": "Enable Ipv6",
+            "description": "True adds a free IPv6 /64, set up when the server deploys, where the plan's `ipv6_available` is true.",
+            "default": false
+          },
           "payment_method": {
             "type": "string",
             "enum": [
@@ -3192,6 +4307,19 @@
             "title": "Payment Method",
             "description": "`card` charges a saved card; `credit` pays from account credit and needs no card.",
             "default": "card"
+          },
+          "app": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,31}$",
+            "title": "App",
+            "description": "App to install, such as `wireguard`. Login details: `POST /servers/{server_id}/app/reveal` (once, within 24 hours of the server being ready). Must be in the image's `apps`, on a plan whose `apps_available` is true."
+          },
+          "user_data": {
+            "type": "string",
+            "maxLength": 65536,
+            "minLength": 1,
+            "title": "User Data",
+            "description": "Startup script, up to 32 KB, starting with `#!` or `#cloud-config`. Runs once as root on first boot. Login user, SSH keys and hostname come from this request. Needs an image whose `user_data` is true, on a plan whose `user_data_available` is true."
           }
         },
         "additionalProperties": false,
@@ -3267,7 +4395,8 @@
               "invoice_payment",
               "invoice_refund",
               "adjustment",
-              "refund_payout"
+              "refund_payout",
+              "referral_reward"
             ],
             "title": "Type"
           },
@@ -3422,6 +4551,423 @@
         ],
         "title": "ErrorResponse"
       },
+      "Firewall": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "waiting",
+              "succeeded",
+              "failed",
+              "unsupported"
+            ],
+            "title": "Status",
+            "description": "`waiting` while a change is applied, `succeeded`, `failed`, or `unsupported` when none of its servers' hosts enforce cloud firewalls."
+          },
+          "partial": {
+            "type": "boolean",
+            "title": "Partial",
+            "description": "True if some of its servers' hosts don't enforce cloud firewalls."
+          },
+          "inbound_rules": {
+            "items": {
+              "$ref": "#/components/schemas/FirewallRule"
+            },
+            "type": "array",
+            "title": "Inbound Rules"
+          },
+          "outbound_rules": {
+            "items": {
+              "$ref": "#/components/schemas/FirewallRule"
+            },
+            "type": "array",
+            "title": "Outbound Rules"
+          },
+          "server_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Server Ids",
+            "description": "Servers it applies to directly."
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels",
+            "description": "It also applies to your servers with one of these labels."
+          },
+          "server_count": {
+            "type": "integer",
+            "title": "Server Count",
+            "description": "Servers it applies to, directly or by label."
+          },
+          "servers": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/FirewallTarget"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Servers",
+            "description": "Servers it applies to, directly or by label. Null in list responses."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "partial",
+          "inbound_rules",
+          "outbound_rules",
+          "server_ids",
+          "labels",
+          "server_count",
+          "servers",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "Firewall"
+      },
+      "FirewallCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Name",
+            "description": "1 to 64 letters, digits, `.`, `-` or `_`, starting with a letter or digit. Unique on your account, ignoring case."
+          },
+          "inbound_rules": {
+            "items": {
+              "$ref": "#/components/schemas/FirewallRuleRequest"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Inbound Rules",
+            "description": "Up to 25 rules, inbound and outbound together, with up to 500 addresses, servers and labels over all of them."
+          },
+          "outbound_rules": {
+            "items": {
+              "$ref": "#/components/schemas/FirewallRuleRequest"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Outbound Rules",
+            "description": "Up to 25 rules, inbound and outbound together, with up to 500 addresses, servers and labels over all of them."
+          },
+          "server_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Server Ids",
+            "description": "Your servers to apply the firewall to, up to 10."
+          },
+          "labels": {
+            "items": {
+              "type": "string",
+              "maxLength": 63
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Labels",
+            "description": "Applies the firewall to every server of yours with one of these labels, up to 5."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "FirewallCreate",
+        "description": "A new firewall. Once one applies to a server, traffic no rule allows is dropped both ways."
+      },
+      "FirewallRule": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "allow",
+              "deny"
+            ],
+            "title": "Action"
+          },
+          "protocol": {
+            "type": "string",
+            "title": "Protocol",
+            "description": "`tcp`, `udp` or `icmp`."
+          },
+          "ports": {
+            "type": "string",
+            "title": "Ports",
+            "description": "`all`, a port, or a range such as `8000-9000`."
+          },
+          "addresses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Addresses"
+          },
+          "server_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Server Ids"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "protocol",
+          "ports",
+          "addresses",
+          "server_ids",
+          "labels"
+        ],
+        "title": "FirewallRule"
+      },
+      "FirewallRuleRequest": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "allow",
+              "deny"
+            ],
+            "title": "Action",
+            "description": "`allow` or `deny`.",
+            "default": "allow"
+          },
+          "protocol": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Protocol",
+            "description": "`tcp`, `udp` or `icmp`."
+          },
+          "ports": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Ports",
+            "description": "`all`, a port such as `22`, or a range such as `8000-9000`. Ignored for `icmp`.",
+            "default": "all"
+          },
+          "addresses": {
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Addresses",
+            "description": "Sources (inbound) or destinations (outbound): IP addresses or CIDR ranges, such as `::/0`."
+          },
+          "server_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Server Ids",
+            "description": "Your servers as sources or destinations: each covers its IPv4 and its IPv6 /64."
+          },
+          "labels": {
+            "items": {
+              "type": "string",
+              "maxLength": 63
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Labels",
+            "description": "Server labels: every server of yours with the label."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "protocol"
+        ],
+        "title": "FirewallRuleRequest",
+        "description": "One rule. Each needs at least one address, server or label, and at most 100 in total."
+      },
+      "FirewallTarget": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "hostname": {
+            "type": "string",
+            "title": "Hostname"
+          },
+          "ipv4": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ipv4"
+          },
+          "ipv6_subnet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ipv6 Subnet",
+            "description": "Rules naming this server cover this whole /64."
+          },
+          "location": {
+            "type": "string",
+            "title": "Location",
+            "description": "Location code, such as `fra`."
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels"
+          },
+          "via": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Via",
+            "description": "How the firewall applies: `direct` and/or `label:<name>`."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "waiting",
+              "succeeded",
+              "failed",
+              "unsupported"
+            ],
+            "title": "Status",
+            "description": "This server's own sync state."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "hostname",
+          "ipv4",
+          "ipv6_subnet",
+          "location",
+          "labels",
+          "via",
+          "status"
+        ],
+        "title": "FirewallTarget"
+      },
+      "FirewallUpdate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Name",
+            "description": "1 to 64 letters, digits, `.`, `-` or `_`, starting with a letter or digit. Unique on your account, ignoring case."
+          },
+          "inbound_rules": {
+            "items": {
+              "$ref": "#/components/schemas/FirewallRuleRequest"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Inbound Rules",
+            "description": "Up to 25 rules, inbound and outbound together, with up to 500 addresses, servers and labels over all of them."
+          },
+          "outbound_rules": {
+            "items": {
+              "$ref": "#/components/schemas/FirewallRuleRequest"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Outbound Rules",
+            "description": "Up to 25 rules, inbound and outbound together, with up to 500 addresses, servers and labels over all of them."
+          },
+          "server_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Server Ids",
+            "description": "Your servers to apply the firewall to, up to 10."
+          },
+          "labels": {
+            "items": {
+              "type": "string",
+              "maxLength": 63
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Labels",
+            "description": "Applies the firewall to every server of yours with one of these labels, up to 5."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "inbound_rules",
+          "outbound_rules",
+          "server_ids",
+          "labels"
+        ],
+        "title": "FirewallUpdate",
+        "description": "Replaces the whole firewall: send every field."
+      },
       "Image": {
         "properties": {
           "id": {
@@ -3453,6 +4999,28 @@
             "type": "array",
             "title": "Allowed Plans",
             "description": "Plan slugs allowed; empty means every plan."
+          },
+          "datacenters": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Datacenters",
+            "description": "Datacenters that have this image; empty means every one in the location.",
+            "default": []
+          },
+          "apps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Apps",
+            "description": "App slugs this image can install with `app`."
+          },
+          "user_data": {
+            "type": "boolean",
+            "title": "User Data",
+            "description": "True if this image takes `user_data`."
           }
         },
         "type": "object",
@@ -3462,7 +5030,9 @@
           "version",
           "display_name",
           "location",
-          "allowed_plans"
+          "allowed_plans",
+          "apps",
+          "user_data"
         ],
         "title": "Image"
       },
@@ -3803,6 +5373,26 @@
         ],
         "title": "Page[Datacenter]"
       },
+      "Page_Firewall_": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Firewall"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "title": "Page[Firewall]"
+      },
       "Page_Image_": {
         "properties": {
           "data": {
@@ -3882,6 +5472,26 @@
           "pagination"
         ],
         "title": "Page[Plan]"
+      },
+      "Page_ServerFirewall_": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ServerFirewall"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "title": "Page[ServerFirewall]"
       },
       "Page_Server_": {
         "properties": {
@@ -3973,6 +5583,24 @@
             "type": "string",
             "format": "uuid",
             "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "`plan` for a resize, `period` for a billing period change.",
+            "default": "plan"
+          },
+          "to_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Period",
+            "description": "The new billing period when `kind` is `period`."
           },
           "to_plan": {
             "type": "string",
@@ -4067,6 +5695,14 @@
             "title": "Price Monthly",
             "description": "Monthly price at this location, in USD."
           },
+          "datacenter_prices": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Datacenter Prices",
+            "description": "Monthly price in each of `datacenters`, in USD. A datacenter can differ from `price_monthly`."
+          },
           "in_stock": {
             "type": "boolean",
             "title": "In Stock"
@@ -4074,6 +5710,24 @@
           "backups_available": {
             "type": "boolean",
             "title": "Backups Available"
+          },
+          "ipv6_available": {
+            "type": "boolean",
+            "title": "Ipv6 Available",
+            "description": "True if `enable_ipv6` can add a free IPv6 /64 to a new server on this plan.",
+            "default": false
+          },
+          "apps_available": {
+            "type": "boolean",
+            "title": "Apps Available",
+            "description": "True if `app` works on a new server on this plan.",
+            "default": false
+          },
+          "user_data_available": {
+            "type": "boolean",
+            "title": "User Data Available",
+            "description": "True if `user_data` works on a new server on this plan.",
+            "default": false
           }
         },
         "type": "object",
@@ -4089,6 +5743,7 @@
           "bandwidth_tb",
           "network_speed_gbps",
           "price_monthly",
+          "datacenter_prices",
           "in_stock",
           "backups_available"
         ],
@@ -4361,6 +6016,18 @@
             "type": "number",
             "title": "Price Period List",
             "description": "Price per billing period before promo, in USD."
+          },
+          "addon_period": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Addon Period",
+            "description": "Backups add-on per billing period, in USD; null when backups are off."
           },
           "promo_applies": {
             "type": "boolean",
@@ -4650,11 +6317,52 @@
               }
             ],
             "title": "Ipv6",
-            "description": "IPv6 address, or null if none is assigned."
+            "description": "IPv6 address, the first in `ipv6_subnet`, or null if none is assigned. Gateway `fe80::1`."
+          },
+          "ipv6_subnet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ipv6 Subnet",
+            "description": "The /64 routed to the server, such as `2001:db8:1:1001::/64`, or null without IPv6."
+          },
+          "ipv6_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ipv6 Available",
+            "description": "True if `POST /servers/{server_id}/enable-ipv6` can add IPv6. Null in list responses."
+          },
+          "firewall_supported": {
+            "type": "boolean",
+            "title": "Firewall Supported",
+            "description": "True if the server's host enforces cloud firewalls.",
+            "default": false
           },
           "os": {
             "type": "string",
             "title": "Os"
+          },
+          "app": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServerApp"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The app installed with `app`, or null. Null in list responses. Login details: `POST /servers/{server_id}/app/reveal` (once, within 24 hours of the server being ready)."
           },
           "login_user": {
             "anyOf": [
@@ -4749,6 +6457,275 @@
         ],
         "title": "Server"
       },
+      "ServerApp": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug",
+            "description": "App slug, such as `wireguard`."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "description": "`installing`, `ready`, `failed`, or `stale` after a restore from a backup."
+          },
+          "credentials": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "available",
+                  "viewed",
+                  "expired"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credentials",
+            "description": "The app's one-time login details: `pending` until the server is ready, `available` until revealed with `POST /servers/{server_id}/app/reveal` or 24 hours after the server is ready, then `viewed` or `expired`. Reinstall the app to get new ones. Null for an app without login details."
+          },
+          "credentials_expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credentials Expires At",
+            "description": "When unrevealed login details are deleted, or null while `pending`."
+          },
+          "credentials_viewed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credentials Viewed At",
+            "description": "When the login details were revealed."
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "status"
+        ],
+        "title": "ServerApp"
+      },
+      "ServerAppDetails": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug",
+            "description": "App slug, such as `wireguard`."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "description": "`installing`, `ready`, `failed`, or `stale` after a restore from a backup."
+          },
+          "credentials": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "available",
+                  "viewed",
+                  "expired"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credentials",
+            "description": "The app's one-time login details: `pending` until the server is ready, `available` until revealed with `POST /servers/{server_id}/app/reveal` or 24 hours after the server is ready, then `viewed` or `expired`. Reinstall the app to get new ones. Null for an app without login details."
+          },
+          "credentials_expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credentials Expires At",
+            "description": "When unrevealed login details are deleted, or null while `pending`."
+          },
+          "credentials_viewed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credentials Viewed At",
+            "description": "When the login details were revealed."
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/AppField"
+            },
+            "type": "array",
+            "title": "Fields",
+            "description": "The non-secret fields for the server's current IPv4, such as `Endpoint`. Empty until it has one. Secret ones come once from `POST /servers/{server_id}/app/reveal`."
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes",
+            "description": "App notes: shown while `credentials` is `pending` or `available`, and always for an app without login details (`credentials` null)."
+          },
+          "ports": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ports",
+            "description": "Ports the app listens on, such as `51820/udp`."
+          },
+          "firewall_note": {
+            "type": "boolean",
+            "title": "Firewall Note",
+            "description": "True if a cloud firewall applies: allow `ports` inbound."
+          },
+          "secret_labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Secret Labels",
+            "description": "Labels of the secret fields the reveal adds, such as `Client config`; empty once it can't."
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "status",
+          "fields",
+          "notes",
+          "ports",
+          "firewall_note",
+          "secret_labels"
+        ],
+        "title": "ServerAppDetails"
+      },
+      "ServerAppReveal": {
+        "properties": {
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/AppField"
+            },
+            "type": "array",
+            "title": "Fields",
+            "description": "Every login field, secret ones included, for the current IPv4."
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fields",
+          "notes"
+        ],
+        "title": "ServerAppReveal"
+      },
+      "ServerFirewall": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "waiting",
+              "succeeded",
+              "failed",
+              "unsupported"
+            ],
+            "title": "Status",
+            "description": "The firewall's sync state on this server."
+          },
+          "inbound_rule_count": {
+            "type": "integer",
+            "title": "Inbound Rule Count"
+          },
+          "outbound_rule_count": {
+            "type": "integer",
+            "title": "Outbound Rule Count"
+          },
+          "via": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Via",
+            "description": "How the firewall applies: `direct` and/or `label:<name>`."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "inbound_rule_count",
+          "outbound_rule_count",
+          "via"
+        ],
+        "title": "ServerFirewall"
+      },
       "ServerReinstall": {
         "properties": {
           "image_id": {
@@ -4774,6 +6751,19 @@
             "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
             "title": "Hostname",
             "description": "Hostname for the reinstalled OS."
+          },
+          "app": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,31}$",
+            "title": "App",
+            "description": "App to install, such as `wireguard`. Login details: `POST /servers/{server_id}/app/reveal` (once, within 24 hours of the server being ready). Must be in the image's `apps`. New login details replace the old ones."
+          },
+          "user_data": {
+            "type": "string",
+            "maxLength": 65536,
+            "minLength": 1,
+            "title": "User Data",
+            "description": "Startup script, up to 32 KB, starting with `#!` or `#cloud-config`. Runs once as root on first boot. Login user, SSH keys and hostname come from this request. Needs an image whose `user_data` is true. Not kept from an earlier install."
           }
         },
         "additionalProperties": false,
@@ -4963,7 +6953,7 @@
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",
-        "description": "API token from Dashboard > Settings > API Tokens.",
+        "description": "API token from Dashboard > Settings > API Tokens. Needs a valid payment on the account.",
         "scheme": "bearer",
         "bearerFormat": "arct_..."
       }
@@ -4980,7 +6970,7 @@
     },
     {
       "name": "Servers",
-      "description": "List, read, create, update, power, reinstall, resize and delete servers."
+      "description": "List, read, create, update, power, reinstall, resize, enable IPv6 on and delete servers."
     },
     {
       "name": "Catalog",
@@ -4993,6 +6983,10 @@
     {
       "name": "SSH Keys",
       "description": "Keys to install on new and reinstalled servers."
+    },
+    {
+      "name": "Firewalls",
+      "description": "Cloud firewalls: rules for inbound and outbound traffic, applied to servers directly or by label."
     }
   ]
 }
