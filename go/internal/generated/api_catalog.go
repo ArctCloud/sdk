@@ -1,7 +1,7 @@
 /*
 Arct Cloud API
 
-Manage Arct Cloud servers over HTTPS with an API token. Errors return an `error` object with `code`, `message` and `details`.
+Manage Arct Cloud servers over HTTPS with an API token. API access needs a valid payment on the account. Errors return an `error` object with `code`, `message` and `details`.
 
 API version: 1.0.0
 */
@@ -638,7 +638,7 @@ func (r ApiPlansListRequest) Execute() (map[string]interface{}, *http.Response, 
 /*
 PlansList List Plans
 
-Returns plans and monthly prices per location. Filter with `datacenter` or `location`. With `datacenter`, `in_stock` is that datacenter's stock.
+Returns plans and monthly prices per location. Filter with `datacenter` or `location`. With `datacenter`, `in_stock` and `price_monthly` are that datacenter's.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiPlansListRequest

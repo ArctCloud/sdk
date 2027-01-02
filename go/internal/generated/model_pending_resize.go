@@ -1,7 +1,7 @@
 /*
 Arct Cloud API
 
-Manage Arct Cloud servers over HTTPS with an API token. Errors return an `error` object with `code`, `message` and `details`.
+Manage Arct Cloud servers over HTTPS with an API token. API access needs a valid payment on the account. Errors return an `error` object with `code`, `message` and `details`.
 
 API version: 1.0.0
 */
@@ -21,11 +21,15 @@ var _ MappedNullable = &PendingResize{}
 
 // PendingResize struct for PendingResize
 type PendingResize struct {
-	Id                   string       `json:"id"`
-	ToPlan               string       `json:"to_plan"`
-	Amount               float32      `json:"amount"`
-	Status               string       `json:"status"`
-	CreatedAt            NullableTime `json:"created_at"`
+	Id string `json:"id"`
+	// `plan` for a resize, `period` for a billing period change.
+	Kind *string `json:"kind,omitempty"`
+	// The new billing period when `kind` is `period`.
+	ToPeriod             NullableString `json:"to_period,omitempty"`
+	ToPlan               string         `json:"to_plan"`
+	Amount               float32        `json:"amount"`
+	Status               string         `json:"status"`
+	CreatedAt            NullableTime   `json:"created_at"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -38,6 +42,8 @@ type _PendingResize PendingResize
 func NewPendingResize(id string, toPlan string, amount float32, status string, createdAt NullableTime) *PendingResize {
 	this := PendingResize{}
 	this.Id = id
+	var kind string = "plan"
+	this.Kind = &kind
 	this.ToPlan = toPlan
 	this.Amount = amount
 	this.Status = status
@@ -50,6 +56,8 @@ func NewPendingResize(id string, toPlan string, amount float32, status string, c
 // but it doesn't guarantee that properties required by API are set
 func NewPendingResizeWithDefaults() *PendingResize {
 	this := PendingResize{}
+	var kind string = "plan"
+	this.Kind = &kind
 	return &this
 }
 
@@ -75,6 +83,81 @@ func (o *PendingResize) GetIdOk() (*string, bool) {
 // SetId sets field value
 func (o *PendingResize) SetId(v string) {
 	o.Id = v
+}
+
+// GetKind returns the Kind field value if set, zero value otherwise.
+func (o *PendingResize) GetKind() string {
+	if o == nil || IsNil(o.Kind) {
+		var ret string
+		return ret
+	}
+	return *o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PendingResize) GetKindOk() (*string, bool) {
+	if o == nil || IsNil(o.Kind) {
+		return nil, false
+	}
+	return o.Kind, true
+}
+
+// HasKind returns a boolean if a field has been set.
+func (o *PendingResize) HasKind() bool {
+	if o != nil && !IsNil(o.Kind) {
+		return true
+	}
+
+	return false
+}
+
+// SetKind gets a reference to the given string and assigns it to the Kind field.
+func (o *PendingResize) SetKind(v string) {
+	o.Kind = &v
+}
+
+// GetToPeriod returns the ToPeriod field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PendingResize) GetToPeriod() string {
+	if o == nil || IsNil(o.ToPeriod.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ToPeriod.Get()
+}
+
+// GetToPeriodOk returns a tuple with the ToPeriod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PendingResize) GetToPeriodOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ToPeriod.Get(), o.ToPeriod.IsSet()
+}
+
+// HasToPeriod returns a boolean if a field has been set.
+func (o *PendingResize) HasToPeriod() bool {
+	if o != nil && o.ToPeriod.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetToPeriod gets a reference to the given NullableString and assigns it to the ToPeriod field.
+func (o *PendingResize) SetToPeriod(v string) {
+	o.ToPeriod.Set(&v)
+}
+
+// SetToPeriodNil sets the value for ToPeriod to be an explicit nil
+func (o *PendingResize) SetToPeriodNil() {
+	o.ToPeriod.Set(nil)
+}
+
+// UnsetToPeriod ensures that no value is present for ToPeriod, not even an explicit nil
+func (o *PendingResize) UnsetToPeriod() {
+	o.ToPeriod.Unset()
 }
 
 // GetToPlan returns the ToPlan field value
@@ -186,6 +269,12 @@ func (o PendingResize) MarshalJSON() ([]byte, error) {
 func (o PendingResize) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
+	if !IsNil(o.Kind) {
+		toSerialize["kind"] = o.Kind
+	}
+	if o.ToPeriod.IsSet() {
+		toSerialize["to_period"] = o.ToPeriod.Get()
+	}
 	toSerialize["to_plan"] = o.ToPlan
 	toSerialize["amount"] = o.Amount
 	toSerialize["status"] = o.Status
@@ -238,6 +327,8 @@ func (o *PendingResize) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "kind")
+		delete(additionalProperties, "to_period")
 		delete(additionalProperties, "to_plan")
 		delete(additionalProperties, "amount")
 		delete(additionalProperties, "status")

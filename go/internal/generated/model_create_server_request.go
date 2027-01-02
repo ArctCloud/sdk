@@ -1,7 +1,7 @@
 /*
 Arct Cloud API
 
-Manage Arct Cloud servers over HTTPS with an API token. Errors return an `error` object with `code`, `message` and `details`.
+Manage Arct Cloud servers over HTTPS with an API token. API access needs a valid payment on the account. Errors return an `error` object with `code`, `message` and `details`.
 
 API version: 1.0.0
 */
@@ -40,8 +40,14 @@ type CreateServerRequest struct {
 	CouponCode NullableString `json:"coupon_code,omitempty"`
 	// True adds automatic backups for 20% of the plan price, where `backups_available` is true.
 	EnableBackups *bool `json:"enable_backups,omitempty"`
+	// True adds a free IPv6 /64, set up when the server deploys, where the plan's `ipv6_available` is true.
+	EnableIpv6 *bool `json:"enable_ipv6,omitempty"`
 	// `card` charges a saved card; `credit` pays from account credit and needs no card.
 	PaymentMethod *string `json:"payment_method,omitempty"`
+	// App to install, such as `wireguard`. Login details: `POST /servers/{server_id}/app/reveal` (once, within 24 hours of the server being ready). Must be in the image's `apps`, on a plan whose `apps_available` is true.
+	App *string `json:"app,omitempty" validate:"regexp=^[a-z][a-z0-9-]{1\\,31}$"`
+	// Startup script, up to 32 KB, starting with `#!` or `#cloud-config`. Runs once as root on first boot. Login user, SSH keys and hostname come from this request. Needs an image whose `user_data` is true, on a plan whose `user_data_available` is true.
+	UserData *string `json:"user_data,omitempty"`
 }
 
 type _CreateServerRequest CreateServerRequest
@@ -59,6 +65,8 @@ func NewCreateServerRequest(hostname string, plan string, imageId string) *Creat
 	this.BillingPeriod = &billingPeriod
 	var enableBackups bool = false
 	this.EnableBackups = &enableBackups
+	var enableIpv6 bool = false
+	this.EnableIpv6 = &enableIpv6
 	var paymentMethod string = "card"
 	this.PaymentMethod = &paymentMethod
 	return &this
@@ -73,6 +81,8 @@ func NewCreateServerRequestWithDefaults() *CreateServerRequest {
 	this.BillingPeriod = &billingPeriod
 	var enableBackups bool = false
 	this.EnableBackups = &enableBackups
+	var enableIpv6 bool = false
+	this.EnableIpv6 = &enableIpv6
 	var paymentMethod string = "card"
 	this.PaymentMethod = &paymentMethod
 	return &this
@@ -356,6 +366,38 @@ func (o *CreateServerRequest) SetEnableBackups(v bool) {
 	o.EnableBackups = &v
 }
 
+// GetEnableIpv6 returns the EnableIpv6 field value if set, zero value otherwise.
+func (o *CreateServerRequest) GetEnableIpv6() bool {
+	if o == nil || IsNil(o.EnableIpv6) {
+		var ret bool
+		return ret
+	}
+	return *o.EnableIpv6
+}
+
+// GetEnableIpv6Ok returns a tuple with the EnableIpv6 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateServerRequest) GetEnableIpv6Ok() (*bool, bool) {
+	if o == nil || IsNil(o.EnableIpv6) {
+		return nil, false
+	}
+	return o.EnableIpv6, true
+}
+
+// HasEnableIpv6 returns a boolean if a field has been set.
+func (o *CreateServerRequest) HasEnableIpv6() bool {
+	if o != nil && !IsNil(o.EnableIpv6) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnableIpv6 gets a reference to the given bool and assigns it to the EnableIpv6 field.
+func (o *CreateServerRequest) SetEnableIpv6(v bool) {
+	o.EnableIpv6 = &v
+}
+
 // GetPaymentMethod returns the PaymentMethod field value if set, zero value otherwise.
 func (o *CreateServerRequest) GetPaymentMethod() string {
 	if o == nil || IsNil(o.PaymentMethod) {
@@ -386,6 +428,70 @@ func (o *CreateServerRequest) HasPaymentMethod() bool {
 // SetPaymentMethod gets a reference to the given string and assigns it to the PaymentMethod field.
 func (o *CreateServerRequest) SetPaymentMethod(v string) {
 	o.PaymentMethod = &v
+}
+
+// GetApp returns the App field value if set, zero value otherwise.
+func (o *CreateServerRequest) GetApp() string {
+	if o == nil || IsNil(o.App) {
+		var ret string
+		return ret
+	}
+	return *o.App
+}
+
+// GetAppOk returns a tuple with the App field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateServerRequest) GetAppOk() (*string, bool) {
+	if o == nil || IsNil(o.App) {
+		return nil, false
+	}
+	return o.App, true
+}
+
+// HasApp returns a boolean if a field has been set.
+func (o *CreateServerRequest) HasApp() bool {
+	if o != nil && !IsNil(o.App) {
+		return true
+	}
+
+	return false
+}
+
+// SetApp gets a reference to the given string and assigns it to the App field.
+func (o *CreateServerRequest) SetApp(v string) {
+	o.App = &v
+}
+
+// GetUserData returns the UserData field value if set, zero value otherwise.
+func (o *CreateServerRequest) GetUserData() string {
+	if o == nil || IsNil(o.UserData) {
+		var ret string
+		return ret
+	}
+	return *o.UserData
+}
+
+// GetUserDataOk returns a tuple with the UserData field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateServerRequest) GetUserDataOk() (*string, bool) {
+	if o == nil || IsNil(o.UserData) {
+		return nil, false
+	}
+	return o.UserData, true
+}
+
+// HasUserData returns a boolean if a field has been set.
+func (o *CreateServerRequest) HasUserData() bool {
+	if o != nil && !IsNil(o.UserData) {
+		return true
+	}
+
+	return false
+}
+
+// SetUserData gets a reference to the given string and assigns it to the UserData field.
+func (o *CreateServerRequest) SetUserData(v string) {
+	o.UserData = &v
 }
 
 func (o CreateServerRequest) MarshalJSON() ([]byte, error) {
@@ -419,8 +525,17 @@ func (o CreateServerRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EnableBackups) {
 		toSerialize["enable_backups"] = o.EnableBackups
 	}
+	if !IsNil(o.EnableIpv6) {
+		toSerialize["enable_ipv6"] = o.EnableIpv6
+	}
 	if !IsNil(o.PaymentMethod) {
 		toSerialize["payment_method"] = o.PaymentMethod
+	}
+	if !IsNil(o.App) {
+		toSerialize["app"] = o.App
+	}
+	if !IsNil(o.UserData) {
+		toSerialize["user_data"] = o.UserData
 	}
 	return toSerialize, nil
 }

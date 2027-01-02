@@ -1,7 +1,7 @@
 /*
 Arct Cloud API
 
-Manage Arct Cloud servers over HTTPS with an API token. Errors return an `error` object with `code`, `message` and `details`.
+Manage Arct Cloud servers over HTTPS with an API token. API access needs a valid payment on the account. Errors return an `error` object with `code`, `message` and `details`.
 
 API version: 1.0.0
 */
@@ -37,9 +37,16 @@ type Server struct {
 	BandwidthTb int32          `json:"bandwidth_tb"`
 	// Null until the server is set up.
 	Ipv4 NullableString `json:"ipv4"`
-	// IPv6 address, or null if none is assigned.
+	// IPv6 address, the first in `ipv6_subnet`, or null if none is assigned. Gateway `fe80::1`.
 	Ipv6 NullableString `json:"ipv6"`
-	Os   string         `json:"os"`
+	// The /64 routed to the server, such as `2001:db8:1:1001::/64`, or null without IPv6.
+	Ipv6Subnet NullableString `json:"ipv6_subnet,omitempty"`
+	// True if `POST /servers/{server_id}/enable-ipv6` can add IPv6. Null in list responses.
+	Ipv6Available NullableBool `json:"ipv6_available,omitempty"`
+	// True if the server's host enforces cloud firewalls.
+	FirewallSupported *bool      `json:"firewall_supported,omitempty"`
+	Os                string     `json:"os"`
+	App               *ServerApp `json:"app,omitempty"`
 	// OS user to sign in as. Null in list responses.
 	LoginUser NullableString `json:"login_user"`
 	Labels    []string       `json:"labels"`
@@ -78,6 +85,8 @@ func NewServer(id string, hostname string, status VMStatus, location string, dat
 	this.BandwidthTb = bandwidthTb
 	this.Ipv4 = ipv4
 	this.Ipv6 = ipv6
+	var firewallSupported bool = false
+	this.FirewallSupported = &firewallSupported
 	this.Os = os
 	this.LoginUser = loginUser
 	this.Labels = labels
@@ -95,6 +104,8 @@ func NewServer(id string, hostname string, status VMStatus, location string, dat
 // but it doesn't guarantee that properties required by API are set
 func NewServerWithDefaults() *Server {
 	this := Server{}
+	var firewallSupported bool = false
+	this.FirewallSupported = &firewallSupported
 	return &this
 }
 
@@ -418,6 +429,124 @@ func (o *Server) SetIpv6(v string) {
 	o.Ipv6.Set(&v)
 }
 
+// GetIpv6Subnet returns the Ipv6Subnet field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Server) GetIpv6Subnet() string {
+	if o == nil || IsNil(o.Ipv6Subnet.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Ipv6Subnet.Get()
+}
+
+// GetIpv6SubnetOk returns a tuple with the Ipv6Subnet field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Server) GetIpv6SubnetOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Ipv6Subnet.Get(), o.Ipv6Subnet.IsSet()
+}
+
+// HasIpv6Subnet returns a boolean if a field has been set.
+func (o *Server) HasIpv6Subnet() bool {
+	if o != nil && o.Ipv6Subnet.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIpv6Subnet gets a reference to the given NullableString and assigns it to the Ipv6Subnet field.
+func (o *Server) SetIpv6Subnet(v string) {
+	o.Ipv6Subnet.Set(&v)
+}
+
+// SetIpv6SubnetNil sets the value for Ipv6Subnet to be an explicit nil
+func (o *Server) SetIpv6SubnetNil() {
+	o.Ipv6Subnet.Set(nil)
+}
+
+// UnsetIpv6Subnet ensures that no value is present for Ipv6Subnet, not even an explicit nil
+func (o *Server) UnsetIpv6Subnet() {
+	o.Ipv6Subnet.Unset()
+}
+
+// GetIpv6Available returns the Ipv6Available field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Server) GetIpv6Available() bool {
+	if o == nil || IsNil(o.Ipv6Available.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Ipv6Available.Get()
+}
+
+// GetIpv6AvailableOk returns a tuple with the Ipv6Available field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Server) GetIpv6AvailableOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Ipv6Available.Get(), o.Ipv6Available.IsSet()
+}
+
+// HasIpv6Available returns a boolean if a field has been set.
+func (o *Server) HasIpv6Available() bool {
+	if o != nil && o.Ipv6Available.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIpv6Available gets a reference to the given NullableBool and assigns it to the Ipv6Available field.
+func (o *Server) SetIpv6Available(v bool) {
+	o.Ipv6Available.Set(&v)
+}
+
+// SetIpv6AvailableNil sets the value for Ipv6Available to be an explicit nil
+func (o *Server) SetIpv6AvailableNil() {
+	o.Ipv6Available.Set(nil)
+}
+
+// UnsetIpv6Available ensures that no value is present for Ipv6Available, not even an explicit nil
+func (o *Server) UnsetIpv6Available() {
+	o.Ipv6Available.Unset()
+}
+
+// GetFirewallSupported returns the FirewallSupported field value if set, zero value otherwise.
+func (o *Server) GetFirewallSupported() bool {
+	if o == nil || IsNil(o.FirewallSupported) {
+		var ret bool
+		return ret
+	}
+	return *o.FirewallSupported
+}
+
+// GetFirewallSupportedOk returns a tuple with the FirewallSupported field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Server) GetFirewallSupportedOk() (*bool, bool) {
+	if o == nil || IsNil(o.FirewallSupported) {
+		return nil, false
+	}
+	return o.FirewallSupported, true
+}
+
+// HasFirewallSupported returns a boolean if a field has been set.
+func (o *Server) HasFirewallSupported() bool {
+	if o != nil && !IsNil(o.FirewallSupported) {
+		return true
+	}
+
+	return false
+}
+
+// SetFirewallSupported gets a reference to the given bool and assigns it to the FirewallSupported field.
+func (o *Server) SetFirewallSupported(v bool) {
+	o.FirewallSupported = &v
+}
+
 // GetOs returns the Os field value
 func (o *Server) GetOs() string {
 	if o == nil {
@@ -440,6 +569,38 @@ func (o *Server) GetOsOk() (*string, bool) {
 // SetOs sets field value
 func (o *Server) SetOs(v string) {
 	o.Os = v
+}
+
+// GetApp returns the App field value if set, zero value otherwise.
+func (o *Server) GetApp() ServerApp {
+	if o == nil || IsNil(o.App) {
+		var ret ServerApp
+		return ret
+	}
+	return *o.App
+}
+
+// GetAppOk returns a tuple with the App field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Server) GetAppOk() (*ServerApp, bool) {
+	if o == nil || IsNil(o.App) {
+		return nil, false
+	}
+	return o.App, true
+}
+
+// HasApp returns a boolean if a field has been set.
+func (o *Server) HasApp() bool {
+	if o != nil && !IsNil(o.App) {
+		return true
+	}
+
+	return false
+}
+
+// SetApp gets a reference to the given ServerApp and assigns it to the App field.
+func (o *Server) SetApp(v ServerApp) {
+	o.App = &v
 }
 
 // GetLoginUser returns the LoginUser field value
@@ -663,7 +824,19 @@ func (o Server) ToMap() (map[string]interface{}, error) {
 	toSerialize["bandwidth_tb"] = o.BandwidthTb
 	toSerialize["ipv4"] = o.Ipv4.Get()
 	toSerialize["ipv6"] = o.Ipv6.Get()
+	if o.Ipv6Subnet.IsSet() {
+		toSerialize["ipv6_subnet"] = o.Ipv6Subnet.Get()
+	}
+	if o.Ipv6Available.IsSet() {
+		toSerialize["ipv6_available"] = o.Ipv6Available.Get()
+	}
+	if !IsNil(o.FirewallSupported) {
+		toSerialize["firewall_supported"] = o.FirewallSupported
+	}
 	toSerialize["os"] = o.Os
+	if !IsNil(o.App) {
+		toSerialize["app"] = o.App
+	}
 	toSerialize["login_user"] = o.LoginUser.Get()
 	toSerialize["labels"] = o.Labels
 	toSerialize["delete_protection"] = o.DeleteProtection
@@ -749,7 +922,11 @@ func (o *Server) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "bandwidth_tb")
 		delete(additionalProperties, "ipv4")
 		delete(additionalProperties, "ipv6")
+		delete(additionalProperties, "ipv6_subnet")
+		delete(additionalProperties, "ipv6_available")
+		delete(additionalProperties, "firewall_supported")
 		delete(additionalProperties, "os")
+		delete(additionalProperties, "app")
 		delete(additionalProperties, "login_user")
 		delete(additionalProperties, "labels")
 		delete(additionalProperties, "delete_protection")

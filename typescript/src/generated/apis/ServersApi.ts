@@ -10,9 +10,16 @@ import type {
     ResizeResponse,
     ResizeServerRequest,
     Server,
+    ServerAppDetails,
+    ServerAppReveal,
     ServerReinstall,
     ServerUpdate,
 } from '../models/index.js';
+
+export interface ServersAppRequest {
+
+    serverId: string;
+}
 
 export interface ServersCancelDeletionRequest {
 
@@ -29,6 +36,11 @@ export interface ServersDeleteRequest {
     serverId: string;
 
     atPeriodEnd?: boolean;
+}
+
+export interface ServersEnableIpv6Request {
+
+    serverId: string;
 }
 
 export interface ServersGetRequest {
@@ -73,6 +85,11 @@ export interface ServersRestartRequest {
     serverId: string;
 }
 
+export interface ServersRevealRequest {
+
+    serverId: string;
+}
+
 export interface ServersStartRequest {
 
     serverId: string;
@@ -91,6 +108,53 @@ export interface ServersUpdateRequest {
 }
 
 export class ServersApi extends runtime.BaseAPI {
+
+
+    async serversAppRequestOpts(requestParameters: ServersAppRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['serverId'] == null) {
+            throw new runtime.RequiredError(
+                'serverId',
+                'Required parameter "serverId" was null or undefined when calling serversApp().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/servers/{server_id}/app`;
+        urlPath = urlPath.replace('{server_id}', encodeURIComponent(String(requestParameters['serverId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+
+    async serversAppRaw(requestParameters: ServersAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ServerAppDetails>> {
+        const requestOptions = await this.serversAppRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response);
+    }
+
+
+    async serversApp(requestParameters: ServersAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ServerAppDetails> {
+        const response = await this.serversAppRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
 
     async serversCancelDeletionRequestOpts(requestParameters: ServersCancelDeletionRequest): Promise<runtime.RequestOpts> {
@@ -244,6 +308,53 @@ export class ServersApi extends runtime.BaseAPI {
             default:
                 return await response.value();
         }
+    }
+
+
+    async serversEnableIpv6RequestOpts(requestParameters: ServersEnableIpv6Request): Promise<runtime.RequestOpts> {
+        if (requestParameters['serverId'] == null) {
+            throw new runtime.RequiredError(
+                'serverId',
+                'Required parameter "serverId" was null or undefined when calling serversEnableIpv6().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/servers/{server_id}/enable-ipv6`;
+        urlPath = urlPath.replace('{server_id}', encodeURIComponent(String(requestParameters['serverId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+
+    async serversEnableIpv6Raw(requestParameters: ServersEnableIpv6Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Server>> {
+        const requestOptions = await this.serversEnableIpv6RequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response);
+    }
+
+
+    async serversEnableIpv6(requestParameters: ServersEnableIpv6Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Server> {
+        const response = await this.serversEnableIpv6Raw(requestParameters, initOverrides);
+        return await response.value();
     }
 
 
@@ -557,6 +668,53 @@ export class ServersApi extends runtime.BaseAPI {
 
     async serversRestart(requestParameters: ServersRestartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Server> {
         const response = await this.serversRestartRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+
+    async serversRevealRequestOpts(requestParameters: ServersRevealRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['serverId'] == null) {
+            throw new runtime.RequiredError(
+                'serverId',
+                'Required parameter "serverId" was null or undefined when calling serversReveal().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/servers/{server_id}/app/reveal`;
+        urlPath = urlPath.replace('{server_id}', encodeURIComponent(String(requestParameters['serverId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+
+    async serversRevealRaw(requestParameters: ServersRevealRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ServerAppReveal>> {
+        const requestOptions = await this.serversRevealRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response);
+    }
+
+
+    async serversReveal(requestParameters: ServersRevealRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ServerAppReveal> {
+        const response = await this.serversRevealRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
